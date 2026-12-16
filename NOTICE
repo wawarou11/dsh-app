@@ -1,0 +1,48 @@
+# NOTICE
+
+本仓库只包含"把 DeepSeek Harness 装进 Android App"所需的胶水代码（Kotlin、Python 脚本、
+构建文档、图标素材）以及两个针对 Android 的兼容补丁。
+
+构建产物（APK）里还会包含下列第三方组件，它们**不在本仓库中**，由构建脚本从各自来源取得：
+
+| 组件 | 来源 | 许可证 |
+|---|---|---|
+| DeepSeek Harness (DSH) | npm 包 `@deepseek-ai/dsh` 及其依赖 | 见上游项目（版权归 DeepSeek）|
+| Node.js 24 运行时 | Termux 的 `nodejs-lts` 包 | MIT |
+| OpenSSL (libcrypto / libssl) | Termux | Apache-2.0 |
+| ICU (libicui18n / libicuuc / libicudata) | Termux | Unicode License |
+| SQLite (libsqlite3) | Termux | Public Domain |
+| c-ares (libcares) | Termux | MIT |
+| zlib (libz) | Termux | zlib License |
+| libc++ (libc++_shared) | Termux / LLVM | Apache-2.0 with LLVM exceptions |
+| CA 根证书包 (`assets/cacert.pem`) | Termux 的 `ca-certificates` 包 | Mozilla Public License 2.0 |
+
+## 关于 DSH 的版权与许可证
+
+DSH 是 DeepSeek 的产品，其代码、名称、图标（鲸鱼标志）版权归 DeepSeek。
+本项目：
+
+- **不是** DeepSeek 官方发布，也没有得到官方背书；
+- 只对 DSH 做了两处使其能在 Android 上运行的最小改动（见 `docs/how-it-works.md`）；
+- 不重新分发 DSH 的源码仓库，构建时由脚本从 npm 取得；
+- 图标使用 DSH 自带的标志，仅用于标识"这是个 DSH 客户端"，如权利人要求会立即更换。
+
+如果你要分发基于本仓库构建的 APK，请自行确认 DSH 与上述各组件的许可证要求。
+
+## 商标
+
+DeepSeek、DeepSeek Harness、DSH 及相关标识是 DeepSeek 的商标。本项目的名称 `dsh app`
+仅用于说明其用途，不主张任何商标权利。
+
+## 许可文本
+
+DSH 采用 MIT 许可证，其完整文本见 [licenses/DSH-LICENSE.txt](licenses/DSH-LICENSE.txt)：
+
+`
+MIT License
+Copyright (c) 2026 DeepSeek
+`
+
+MIT 允许再分发，条件是在副本中包含上述版权声明与许可声明。
+本仓库与本项目构建出的 APK 都遵守这一点：APK 内保留了 DSH 原始的 LICENSE 文件，
+仓库中也单独存放了一份。

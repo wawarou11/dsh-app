@@ -1,0 +1,26 @@
+# 构建产物
+build/
+.gradle/
+*.apk
+*.aab
+
+# 本机配置（不进版本库）
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# 大文件：构建时生成，不放仓库
+app/src/main/assets/dsh-asset.tgz
+app/src/main/jniLibs/**/*.so
+build-input/
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器
+.idea/
+.vscode/
+*.iml
+.DS_Store
